@@ -45,7 +45,9 @@ def main() -> None:
         raise SystemExit("entry.txt must be 1-1000 characters, got %d" % len(text))
     if not text.strip():
         raise SystemExit("entry.txt must not be only whitespace")
-    out_dir = "/output"
+    # The grader sets MAKEFUN_OUTPUT_DIR to its own output directory; honor it,
+    # falling back to /output when the variable is unset (local runs).
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
     with open(out_path, "w", encoding="utf-8") as fh:
